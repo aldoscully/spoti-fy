@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatFlow PRO — Música e Podcasts Sem Limites</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-light: #1c2331;
+      --primary: #1db954;
+      --primary-hover: #1ed760;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #252e3f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #07120b;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* 1. HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 0 72px;
+      background: radial-gradient(circle at top, #152b20 0%, var(--bg) 65%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(29, 185, 84, 0.15);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-image-frame {
+      overflow: hidden;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      background: #152b20;
+      border-radius: 12px;
+    }
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 5%);
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* GRIDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* BENEFÍCIOS */
+    .benefit-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .check {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    /* COMO INSTALAR */
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 16px;
+      list-style: none;
+      margin: 28px 0 24px;
+    }
+    .install-step {
+      padding: 22px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .install-step-number {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      background: var(--primary);
+      color: #07120b;
+      font-size: 1.3rem;
+      font-weight: 800;
+      border-radius: 50%;
+    }
+    .install-step h3 {font-size: 1.05rem; margin-bottom: 7px;}
+    .install-step p {color: var(--muted);font-size: .92rem;}
+    .install-image {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    @media(max-width: 600px) {
+      .install-steps {grid-template-columns: 1fr;gap: 12px;}
+      .install-step {text-align: left;display: flex;align-items: center;gap: 14px;padding: 16px;}
+      .install-step-number {flex-shrink: 0;margin: 0;}
+    }
+
+    /* CARROSSEL DE DEPOIMENTOS */
+    .reviews-carousel{position:relative;padding:0 44px;--reviews-gap:16px;}
+    .reviews-window{overflow:hidden;border-radius:12px;touch-action:pan-y;}
+    .reviews-track{display:flex;gap:var(--reviews-gap);align-items:flex-start;will-change:transform;}
+    .reviews-slide{flex:0 0 calc((100% - var(--reviews-gap)) / 2);min-width:0;aspect-ratio:760/757;background:#000;overflow:hidden;border-radius:12px;border:1px solid var(--border);}
+    .reviews-slide img{display:block;width:100%;height:auto;}
+    .reviews-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:var(--surface-light);color:#fff;cursor:pointer;font-size:24px;line-height:1;}
+    .reviews-arrow:hover,.reviews-arrow:focus-visible{background:var(--primary);color:#07120b;}
+    .reviews-arrow.prev{left:0}.reviews-arrow.next{right:0}
+    @media(max-width:600px){.reviews-carousel{padding:0 30px;--reviews-gap:12px;}.reviews-slide{flex-basis:100%;}.reviews-arrow{width:26px;height:26px;font-size:21px;}}
+
+    /* OFERTA & GARANTIA */
+    #oferta .offer-heading {
+      font-size:clamp(1.8rem,4.5vw,2.8rem);
+      font-weight:900;font-style:italic;text-transform:uppercase;
+      margin:0 0 36px;line-height:1.15;
+    }
+    #oferta .offer-heading span { color:var(--primary); }
+    #oferta .offer-heading::after {
+      content:"";display:block;width:80px;height:4px;
+      background:var(--primary);border-radius:4px;margin:16px auto 0;
+    }
+    .pricing-grid {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:22px;align-items:stretch;
+    }
+    .pricing-card {
+      position:relative;display:flex;flex-direction:column;
+      padding:30px 24px 24px;background:var(--surface);
+      border:1px solid var(--border);border-radius:20px;
+      min-width:0;
+    }
+    .pricing-card.featured {
+      background:linear-gradient(145deg,rgba(29,185,84,.08),var(--surface) 80%);
+      border-color:var(--primary);
+    }
+    .pricing-tag {
+      position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+      white-space:nowrap;background:var(--primary);color:#072014;
+      font-size:.76rem;font-weight:900;text-transform:uppercase;
+      border-radius:40px;padding:5px 16px;line-height:1.4;
+    }
+    .plan-name {
+      display:flex;align-items:center;gap:8px;
+      color:var(--text);font-size:1rem;font-weight:800;
+      text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;
+    }
+    .plan-name .plan-icon {font-size:1.2rem;line-height:1;}
+    .featured .plan-name,.featured .plan-price {color:var(--primary-hover);}
+    .plan-price {
+      display:flex;align-items:baseline;gap:5px;line-height:1;
+      font-size:3rem;font-weight:900;letter-spacing:-.035em;color:#fff;
+      margin:0 0 7px;
+    }
+    .plan-price small {font-size:1.3rem;font-weight:850;letter-spacing:0;}
+    .plan-payment {color:var(--muted);font-size:.95rem;margin-bottom:22px;}
+    .plan-features {
+      list-style:none;display:grid;gap:10px;
+      margin:0 0 32px;padding:0;font-size:.97rem;
+    }
+    .plan-features li {display:flex;align-items:flex-start;gap:9px;}
+    .plan-features li::before {content:"✓";color:var(--primary-hover);font-weight:800;flex-shrink:0;}
+    .plan-new {
+      display:inline-block;
+      background:linear-gradient(130deg,#2628da,#7536ff);
+      color:#fff;font-weight:900;font-size:.76rem;
+      letter-spacing:.02em;line-height:1.1;
+      padding:4px 7px;border-radius:5px;margin-right:6px;
+      vertical-align:baseline;white-space:nowrap;
+    }
+    .plan-button {
+      display:block;margin-top:auto;width:100%;text-align:center;
+      padding:16px 14px;border-radius:12px;background:#252b33;color:#fff;
+      font-size:.95rem;font-weight:900;text-decoration:none;
+      transition:background .2s,transform .15s;line-height:1.35;
+    }
+    .plan-button:hover {background:#343e49;transform:translateY(-2px);}
+    .featured .plan-button {background:var(--primary);color:#071c0d;}
+    .featured .plan-button:hover {background:var(--primary-hover);}
+    .delivery-note {text-align:center;color:var(--muted);font-size:.85rem;margin:15px 0 36px;}
+    .delivery-note span {color:#facc15;}
+    .guarantee-box {
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:18px;padding:28px 30px;display:flex;
+      align-items:flex-start;gap:26px;max-width:none;margin:0;
+    }
+    .guarantee-shield {
+      clip-path:polygon(50% 0,100% 15%,100% 52%,87% 72%,50% 100%,13% 72%,0 52%,0 15%);
+      width:86px;height:105px;background:var(--primary);
+      color:#07391e;display:grid;place-items:center;
+      font-size:2.6rem;font-weight:900;flex-shrink:0;
+      line-height:1;padding-bottom:10px;
+    }
+    .guarantee-copy h3 {font-size:clamp(1.2rem,2.5vw,1.6rem);text-transform:uppercase;margin:0 0 16px;}
+    .guarantee-copy p {color:var(--text);font-size:1rem;margin-bottom:12px;}
+    .guarantee-copy .guarantee-promises {color:var(--primary-hover);font-weight:800;margin:0;line-height:1.6;}
+    @media(max-width:700px) {
+      .pricing-grid {grid-template-columns:1fr;gap:30px;}
+      .pricing-card {padding:26px 22px 22px;}
+      .plan-price {font-size:2.7rem;}
+      .guarantee-box {padding:22px 18px;gap:16px;}
+      .guarantee-shield {width:66px;height:81px;font-size:2rem;}
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .faq-item p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      .guarantee-box { flex-direction: column; align-items: center; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. SEÇÃO HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Versão Atualizada 2027 • Android</span>
+      <h1>Ouça Suas Músicas, Podcasts e Audio Livros Favoritos <span style="color:var(--primary)">Sem Anúncios e Sem Mensalidades</span></h1>
+      <p>
+        Com o <strong>Spotify desbloqueado</strong> você acessa ao serviço Premium sem a necessidade de pagar uma assinatura mensal e sem anúncios chatos que interrompem suas músicas.
+      </p>
+      <div class="hero-image-frame">
+        <img src="Tr%C3%AAs%20telas.jpg" alt="Spotify: Podcasts, Músicas e Audiolivros" width="1774" height="887" class="hero-image">
+      </div>
+      <a href="#oferta" class="btn">SIM! QUERO BAIXAR AGORA</a>
+      <p class="hero-meta">Acesso imediato • Pagamento único • Garantia de 15 dias</p>
+    </div>
+  </section>
+
+  <!-- 2. MOTIVOS PARA BAIXAR -->
+  <section>
+    <div class="container">
+      <h2>Por que baixar o Spotify desbloqueado?</h2>
+      <p class="subtitle">
+        Chega de pagar assinaturas caras todos os meses ou ter sua música interrompida na melhor hora.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="icon">🚫</span>
+          <h3>Sem anúcios chatos</h3>
+          <p>Nada de propagandas entre as músicas ou no meio de podcasts. Fluxo contínuo do início ao fim.</p>
+        </div>
+        <div class="card">
+          <span class="icon">💸</span>
+          <h3>Economia Real</h3>
+          <p>Sem mensalidades por mês.. Baixe e instale facilmente.</p>
+        </div>
+        <div class="card">
+          <span class="icon">📶</span>
+          <h3>Liberdade Sem Internet</h3>
+          <p>Em viagens, no metrô ou na academia sem sinal, suas playlists continuam tocando normalmente no modo offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BENEFÍCIOS -->
+  <section>
+    <div class="container">
+      <h2>O que vem desbloqueado no aplicativo</h2>
+      <p class="subtitle">Todos os recursos liberados do premium.</p>
+      <div class="grid-2">
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Zero Anúncios</h3>
+            <p class="muted" style="color:var(--muted);font-size:0.93rem;">Reprodução limpa em faixas, álbuns e episódios de podcast.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Modo Offline Integrado</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Baixe suas músicas e playlists favoritas direto no aparelho e economize dados móveis.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Qualidade Máxima (320 kbps) + Equalizador</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Graves mais profundos, agudos nítidos e ajuste personalizado para o seu fone.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Pulos Ilimitados e Seleção Livre</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Escolha qualquer música, avance ou volte quantas vezes quiser sem travas.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Interface Multi-idiomas</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Configure o app facilmente em português ou em mais de 60 idiomas disponíveis.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <span class="check">✓</span>
+          <div>
+            <h3>Atualizações Constantes</h3>
+            <p style="color:var(--muted);font-size:0.93rem;">Receba novas versões estáveis e compatíveis com os sistemas Android mais recentes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO INSTALAR -->
+  <section id="como-instalar">
+    <div class="container">
+      <h2>Como instalar no Android</h2>
+      <ol class="install-steps">
+        <li class="install-step">
+          <span class="install-step-number">1</span>
+          <div><h3>Baixe o arquivo</h3><p>Faça o download do MOD APK 100% seguro.</p></div>
+        </li>
+        <li class="install-step">
+          <span class="install-step-number">2</span>
+          <div><h3>Autorize a instalação</h3><p>Se solicitado, permita instalar o arquivo “Fontes Desconhecidas”.</p></div>
+        </li>
+        <li class="install-step">
+          <span class="install-step-number">3</span>
+          <div><h3>Instale o aplicativo</h3><p>Toque em instalar e siga as instruções da tela. Aproveite!</p></div>
+        </li>
+      </ol>
+      <img class="install-image" src="passos.jpg" alt="Exemplo ilustrativo das etapas de instalação no Android" width="1200" height="709" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 4. DEPOIMENTOS -->
+  <section>
+    <div class="container">
+      <h2>Quem já usa, recomenda</h2>
+      <p class="subtitle">Veja o que os usuários estão falando sobre a experiência com o Spotify desbloqueado.</p>
+      <div class="reviews-carousel" aria-label="Depoimentos">
+        <button class="reviews-arrow prev" type="button" aria-label="Anterior">&#8249;</button>
+        <div class="reviews-window"><div class="reviews-track">
+          <div class="reviews-slide"><img src="instagram-dm%20%282%29.png" alt="Depoimento de Rogério Mendes"></div>
+<div class="reviews-slide"><img src="instagram-dm%20%284%29.png" alt="Depoimento de Milly Santos"></div>
+<div class="reviews-slide"><img src="instagram-dm%20%283%29.png" alt="Depoimento de Daniel Alves"></div>
+<div class="reviews-slide"><img src="instagram-dm.png" alt="Depoimento de Ruan Oliveira"></div>
+        </div></div>
+        <button class="reviews-arrow next" type="button" aria-label="Próximo">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OFERTA E GARANTIA -->
+  <section id="oferta">
+    <div class="container">
+      <h2 class="offer-heading">Escolha sua <span>oferta</span></h2>
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <h3 class="plan-name"><span class="plan-icon" aria-hidden="true">ϟ</span> Básico</h3>
+          <div class="plan-price"><small>R$</small> 16,90</div>
+          <p class="plan-payment">Pagamento único</p>
+          <ul class="plan-features">
+            <li>App Spotify Premium Desbloqueado</li>
+            <li>Música e Podcasts sem anúncios</li>
+            <li>Download Offline e Áudio 320 kbps</li>
+            <li>Acesso às futuras atualizações</li>
+            <li>Passo a passo simples de instalação</li>
+          </ul>
+          <a class="plan-button" href="#checkout">COMPRAR O BÁSICO</a>
+        </article>
+        <article class="pricing-card featured">
+          <span class="pricing-tag">Melhor escolha</span>
+          <h3 class="plan-name"><span class="plan-icon" aria-hidden="true">♛</span> Pack Completo</h3>
+          <div class="plan-price"><small>R$</small> 19,90</div>
+          <p class="plan-payment">Pagamento único</p>
+          <ul class="plan-features">
+            <li>App Spotify Premium Desbloqueado</li>
+            <li>Música e Podcasts sem anúncios</li>
+            <li>Download Offline e Áudio 320 kbps</li>
+            <li><span><span class="plan-new">NOVO</span> Hack Spotify Premium Sem Anúncios para PC (para sempre)</span></li>
+            <li><span><span class="plan-new">NOVO</span> Material extra premium (a definir)</span></li>
+            <li>Acesso às futuras atualizações</li>
+            <li>Passo a passo simples de instalação</li>
+            <!-- Adicionar aqui os benefícios exclusivos do plano Completo quando definidos. -->
+          </ul>
+          <a class="plan-button" href="#checkout-completo">QUERO O PACK COMPLETO</a>
+        </article>
+      </div>
+      <p class="delivery-note"><span aria-hidden="true">⚡</span> Enviado imediatamente após o pagamento</p>
+      <div class="guarantee-box">
+        <div class="guarantee-shield" aria-hidden="true">15</div>
+        <div class="guarantee-copy">
+          <h3>15 dias de garantia absoluta</h3>
+          <p>Você está protegido pela Garantia Absoluta de <strong>15 dias para testar sem compromisso.</strong></p>
+          <p>Se por qualquer motivo você entender que o aplicativo não é para você, basta solicitar o reembolso dentro desse prazo.</p>
+          <p class="guarantee-promises">Sem burocracia.<br>Sem perguntas.<br>Sem dor de cabeça.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ENXUTO -->
+  <section>
+    <div class="container">
+      <h2>Perguntas Frequentes</h2>
+      <p class="subtitle">Respostas rápidas para as dúvidas mais comuns.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>O aplicativo é seguro? Tem vírus?</h3>
+          <p>Sim, o arquivo é 100% limpo, verificado e livre de malwares ou códigos maliciosos, garantindo total segurança para o seu aparelho.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Preciso criar uma conta nova ou posso usar a minha atual?</h3>
+          <p>Você escolhe: é possível entrar normalmente usando sua conta atual (mantendo suas preferências) ou criar uma conta nova em segundos.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Funciona mesmo para ouvir offline?</h3>
+          <p>Sim! Basta tocar no botão de download nas suas músicas, álbuns ou podcasts favoritos para ouvir quando estiver sem internet.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Tem como alterar o idioma do aplicativo?</h3>
+          <p>Sim, o idioma pode ser alterado facilmente direto nas configurações do aplicativo, com suporte completo ao português.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Quando sair uma nova atualização, eu recebo?</h3>
+          <p>Sim. Sempre que uma nova versão for liberada, você terá acesso à atualização sem precisar pagar nada a mais por isso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 BeatFlow PRO — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.reviews-carousel');
+  const track = root.querySelector('.reviews-track');
+  const win = root.querySelector('.reviews-window');
+  const items = Array.from(track.children), n = items.length, copies = 2;
+  const clone = x => { const c=x.cloneNode(true); c.setAttribute('aria-hidden','true'); return c; };
+  track.prepend(...items.slice(-copies).map(clone));
+  track.append(...items.slice(0,copies).map(clone));
+  let cursor=copies, busy=false, timer, fallback, xStart=null;
+  function draw(animate) {
+    const step=track.children[1].getBoundingClientRect().left-track.children[0].getBoundingClientRect().left;
+    track.style.transition=animate?'transform 550ms ease-in-out':'none';
+    track.style.transform='translate3d('+(-cursor*step)+'px,0,0)';
+  }
+  function settle() {
+    if(!busy)return;
+    clearTimeout(fallback);
+    if(cursor>=n+copies)cursor-=n;
+    if(cursor<copies)cursor+=n;
+    draw(false);
+    busy=false;
+  }
+  function move(dir) {
+    if(busy)return;
+    busy=true;cursor+=dir;draw(true);
+    fallback=setTimeout(settle,650);
+  }
+  function restart(){clearInterval(timer);timer=setInterval(()=>move(1),3200);}
+  root.querySelector('.prev').addEventListener('click',()=>{move(-1);restart()});
+  root.querySelector('.next').addEventListener('click',()=>{move(1);restart()});
+  track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform')settle()});
+  window.addEventListener('resize',()=>{settle();draw(false)});
+  win.addEventListener('touchstart',e=>{xStart=e.changedTouches[0].clientX},{passive:true});
+  win.addEventListener('touchend',e=>{if(xStart!==null){const d=e.changedTouches[0].clientX-xStart;if(Math.abs(d)>45){move(d<0?1:-1);restart()}}xStart=null},{passive:true});
+  win.addEventListener('touchcancel',()=>{xStart=null},{passive:true});
+  draw(false);restart();
+})();
+</script>
+</body>
+</html>
